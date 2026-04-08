@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics & Statistics – XI Commerce | Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --ink: #1a2b3c;
+    --gold: #c9941a;
+    --gold-light: #f0c040;
+    --cream: #fdf8f0;
+    --paper: #fff9f0;
+    --rust: #b84c00;
+    --teal: #005f6b;
+    --teal-light: #e0f4f7;
+    --sets-color: #3a0066;
+    --sets-bg: #f5eeff;
+    --cx-color: #003b6f;
+    --cx-bg: #e8f3ff;
+    --border: #d4b896;
+    --shadow: rgba(13,27,42,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--navy);
+    color: var(--cream);
+    text-align: center;
+    padding: 60px 32px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,148,26,0.04) 40px,
+      rgba(201,148,26,0.04) 41px
+    );
+  }
+  .cover-badge {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 16px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: var(--gold); }
+  .cover-sub {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(255,249,240,0.7);
+    margin-bottom: 32px;
+  }
+  .cover-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cover-tag {
+    background: rgba(201,148,26,0.18);
+    border: 1px solid rgba(201,148,26,0.4);
+    color: var(--gold-light);
+    font-size: 13px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* NAV */
+  .toc {
+    background: var(--paper);
+    border-bottom: 2px solid var(--border);
+    padding: 28px 40px;
+  }
+  .toc h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+    transition: background 0.2s;
+  }
+  .toc-item:hover { background: rgba(201,148,26,0.1); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 52px 0 28px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid;
+  }
+  .chapter-header.sets { border-color: var(--sets-color); }
+  .chapter-header.complex { border-color: var(--cx-color); }
+  .chapter-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .chapter-icon.sets { background: var(--sets-bg); }
+  .chapter-icon.complex { background: var(--cx-bg); }
+  .chapter-title { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 700; }
+  .chapter-title.sets { color: var(--sets-color); }
+  .chapter-title.complex { color: var(--cx-color); }
+
+  /* EXERCISE BLOCK */
+  .exercise-block {
+    margin-bottom: 40px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .exercise-header {
+    padding: 14px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .exercise-header.sets { background: var(--sets-color); color: var(--cream); }
+  .exercise-header.complex { background: var(--cx-color); color: var(--cream); }
+  .exercise-header span {
+    background: rgba(255,255,255,0.2);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+  }
+  .q-card:last-child { border-bottom: none; }
+
+  .q-header {
+    padding: 18px 24px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-num.sets { background: var(--sets-bg); color: var(--sets-color); border: 1px solid rgba(58,0,102,0.2); }
+  .q-num.complex { background: var(--cx-bg); color: var(--cx-color); border: 1px solid rgba(0,59,111,0.2); }
+
+  .q-text { font-size: 16px; flex: 1; padding-top: 4px; line-height: 1.7; }
+  .q-text strong { font-weight: 600; }
+
+  /* SOLUTION */
+  .solution {
+    margin: 14px 24px 20px 60px;
+    background: white;
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+  }
+  .sol-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* GIVEN / FIND */
+  .given-box {
+    background: var(--teal-light);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+  .given-box b { color: var(--teal); }
+
+  /* STEPS */
+  .step {
+    margin: 10px 0;
+    padding-left: 20px;
+    position: relative;
+    font-size: 15.5px;
+  }
+  .step::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* MATH INLINE */
+  .math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    background: rgba(13,27,42,0.06);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* MATH BLOCK */
+  .math-block {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    background: rgba(13,27,42,0.05);
+    border: 1px solid rgba(13,27,42,0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    line-height: 2;
+    overflow-x: auto;
+  }
+
+  /* ANSWER BOX */
+  .answer-box {
+    margin-top: 14px;
+    background: linear-gradient(135deg, #fffbf0 0%, #fef9e8 100%);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15.5px;
+  }
+  .answer-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* VERIFY */
+  .verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 8px;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 15px;
+  }
+  th {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 8px 14px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  td {
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+  }
+  tr:nth-child(even) td { background: rgba(0,0,0,0.025); }
+
+  /* DIVIDER */
+  .section-divider {
+    text-align: center;
+    margin: 36px 0 20px;
+    color: var(--border);
+    letter-spacing: 8px;
+    font-size: 18px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px;
+    color: rgba(26,43,60,0.4);
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* SCROLL ANCHOR */
+  .anchor { scroll-margin-top: 20px; }
+
+  @media (max-width: 600px) {
+    .cover h1 { font-size: 1.5rem; }
+    main { padding: 24px 14px 60px; }
+    .solution { margin-left: 16px; }
+    .toc { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Maharashtra State Board · Std. XI</div>
+  <h1>Mathematics &amp; Statistics<br><span>(Commerce) Part I</span></h1>
+  <p class="cover-sub">Selected Exercise Solutions — Chapter 1 &amp; 3</p>
+  <div class="cover-tags">
+    <span class="cover-tag">Ex 1.1 → Q3,4,7,8,9</span>
+    <span class="cover-tag">Ex 1.2 → Q4,6,9,11</span>
+    <span class="cover-tag">Ex 3.1 → Q2,8,9</span>
+    <span class="cover-tag">Ex 3.2 → Q1,3,4</span>
+    <span class="cover-tag">Ex 3.3 → Q1,3,4</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Contents</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#e11"><span class="toc-num">Ex 1.1</span> Q3 — Set operations (A, B, C)</a>
+    <a class="toc-item" href="#e11q4"><span class="toc-num">Ex 1.1</span> Q4 — De Morgan verification</a>
+    <a class="toc-item" href="#e11q7"><span class="toc-num">Ex 1.1</span> Q7 — Exam failures</a>
+    <a class="toc-item" href="#e11q8"><span class="toc-num">Ex 1.1</span> Q8 — Newspaper readers</a>
+    <a class="toc-item" href="#e11q9"><span class="toc-num">Ex 1.1</span> Q9 — Hostel beverages</a>
+    <a class="toc-item" href="#e12q4"><span class="toc-num">Ex 1.2</span> Q4 — Cartesian products</a>
+    <a class="toc-item" href="#e12q6"><span class="toc-num">Ex 1.2</span> Q6 — x²+y²=100</a>
+    <a class="toc-item" href="#e12q9"><span class="toc-num">Ex 1.2</span> Q9 — Roster form relations</a>
+    <a class="toc-item" href="#e12q11"><span class="toc-num">Ex 1.2</span> Q11 — Relations as ordered pairs</a>
+    <a class="toc-item" href="#e31q2"><span class="toc-num">Ex 3.1</span> Q2(ii,iv,v) — a+ib form</a>
+    <a class="toc-item" href="#e31q8"><span class="toc-num">Ex 3.1</span> Q8(i) — Find x and y</a>
+    <a class="toc-item" href="#e31q9"><span class="toc-num">Ex 3.1</span> Q9(i) — Polynomial value</a>
+    <a class="toc-item" href="#e32q1"><span class="toc-num">Ex 3.2</span> Q1(ii,iv) — Square roots</a>
+    <a class="toc-item" href="#e32q3"><span class="toc-num">Ex 3.2</span> Q3(i) — Quadratic (complex coefficients)</a>
+    <a class="toc-item" href="#e32q4"><span class="toc-num">Ex 3.2</span> Q4(i) — Quadratic (real coefficients)</a>
+    <a class="toc-item" href="#e33q1"><span class="toc-num">Ex 3.3</span> Q1(ii) — Cube roots identity</a>
+    <a class="toc-item" href="#e33q3"><span class="toc-num">Ex 3.3</span> Q3 — α²+β²+αβ = 0</a>
+    <a class="toc-item" href="#e33q4"><span class="toc-num">Ex 3.3</span> Q4 — xyz = a³+b³</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  CHAPTER 1 — SETS AND RELATIONS                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter-header sets anchor" id="chapter1">
+  <div class="chapter-icon sets">𝓢</div>
+  <div>
+    <div class="chapter-title sets">Chapter 1 — Sets and Relations</div>
+  </div>
+</div>
+
+<!-- EXERCISE 1.1 -->
+<div class="exercise-block anchor" id="e11">
+  <div class="exercise-header sets">
+    Exercise 1.1
+    <span>Q. 3, 4, 7, 8, 9</span>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num sets">Q.3</div>
+      <div class="q-text">
+        If <strong>A = {x | 6x²+x−15 = 0}</strong>, <strong>B = {x | 2x²−5x−3 = 0}</strong>, <strong>C = {x | 2x²−x−3 = 0}</strong>, find:<br>
+        &nbsp;&nbsp;(i) A∪B∪C &nbsp;&nbsp; (ii) A∩B∩C
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+
+      <p><strong>Step 1 — Solve each equation:</strong></p>
+      <div class="math-block">
+6x²+x−15 = 0
+Factor: (2x−3)(3x+5) = 0
+∴ x = 3/2  or  x = −5/3
+A = { 3/2,  −5/3 }
+</div>
+      <div class="math-block">
+2x²−5x−3 = 0
+Factor: (2x+1)(x−3) = 0
+∴ x = −1/2  or  x = 3
+B = { −1/2,  3 }
+</div>
+      <div class="math-block">
+2x²−x−3 = 0
+Factor: (2x−3)(x+1) = 0
+∴ x = 3/2  or  x = −1
+C = { 3/2,  −1 }
+</div>
+
+      <p><strong>Step 2 — Find union and intersection:</strong></p>
+      <div class="answer-box">
+        <div class="answer-label">Answers</div>
+        (i) A∪B∪C = { −5/3, −1, −1/2, 3/2, 3 }<br>
+        (ii) A∩B∩C = { } = ∅ &nbsp;&nbsp;(no element common to all three sets)
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card anchor" id="e11q4">
+    <div class="q-header">
+      <div class="q-num sets">Q.4</div>
+      <div class="q-text">
+        If A, B, C are sets of letters in words <strong>'college'</strong>, <strong>'marriage'</strong>, and <strong>'luggage'</strong> respectively, verify that:<br>
+        A − (B∪C) = (A−B) ∩ (A−C)
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+
+      <div class="given-box">
+        <b>Given sets (distinct letters only):</b><br>
+        A = {c, o, l, e, g} &nbsp; (college)<br>
+        B = {m, a, r, i, g, e} &nbsp; (marriage)<br>
+        C = {l, u, g, a, e} &nbsp; (luggage)
+      </div>
+
+      <p><strong>LHS:</strong></p>
+      <div class="math-block">
+B∪C = {m, a, r, i, g, e, l, u}
+A − (B∪C) = {c, o, l, e, g} − {m, a, r, i, g, e, l, u}
+           = { c, o }
+</div>
+
+      <p><strong>RHS:</strong></p>
+      <div class="math-block">
+A − B = {c, o, l, e, g} − {m, a, r, i, g, e} = {c, o, l}
+A − C = {c, o, l, e, g} − {l, u, g, a, e}   = {c, o}
+(A−B) ∩ (A−C) = {c, o, l} ∩ {c, o}          = { c, o }
+</div>
+
+      <div class="answer-box">
+        <div class="answer-label">Verified</div>
+        LHS = {c, o} = RHS &nbsp; ✓
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card anchor" id="e11q7">
+    <div class="q-header">
+      <div class="q-num sets">Q.7</div>
+      <div class="q-text">
+        Out of 200 students; 35 failed in MHT-CET, 40 in AIEEE, 40 in IIT entrance. 20 failed in MHT-CET &amp; AIEEE, 17 in AIEEE &amp; IIT, 15 in MHT-CET &amp; IIT, and 5 failed in all three. Find:<br>
+        &nbsp;(i) Students who did not fail in any exam.<br>
+        &nbsp;(ii) Students who failed in AIEEE or IIT.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="given-box">
+        <b>Let</b> M = MHT-CET, A = AIEEE, I = IIT<br>
+        n(M)=35, n(A)=40, n(I)=40<br>
+        n(M∩A)=20, n(A∩I)=17, n(M∩I)=15, n(M∩A∩I)=5
+      </div>
+
+      <p>By inclusion-exclusion principle:</p>
+      <div class="math-block">
+n(M∪A∪I) = n(M)+n(A)+n(I) − n(M∩A)−n(A∩I)−n(M∩I) + n(M∩A∩I)
+           = 35 + 40 + 40 − 20 − 17 − 15 + 5
+           = 115 − 52 + 5
+           = 68
+</div>
+
+      <div class="answer-box">
+        <div class="answer-label">Answers</div>
+        (i) Students who did not fail in any exam<br>
+        &nbsp;&nbsp; = 200 − n(M∪A∪I) = 200 − 68 = <strong>132</strong><br><br>
+        (ii) n(A∪I) = n(A) + n(I) − n(A∩I) = 40 + 40 − 17 = <strong>63</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card anchor" id="e11q8">
+    <div class="q-header">
+      <div class="q-num sets">Q.8</div>
+      <div class="q-text">
+        From 2000 literate individuals: 70% read Marathi newspapers, 50% read English newspapers, 32.5% read both. Find number who read:<br>
+        (i) at least one &nbsp;&nbsp; (ii) neither &nbsp;&nbsp; (iii) only one newspaper.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="given-box">
+        <b>Total</b> = 2000<br>
+        n(M) = 70% of 2000 = <strong>1400</strong><br>
+        n(E) = 50% of 2000 = <strong>1000</strong><br>
+        n(M∩E) = 32.5% of 2000 = <strong>650</strong>
+      </div>
+
+      <div class="math-block">
+(i) At least one: n(M∪E) = n(M)+n(E)−n(M∩E)
+                          = 1400 + 1000 − 650 = 1750
+
+(ii) Neither: 2000 − n(M∪E) = 2000 − 1750 = 250
+
+(iii) Only one: n(M∪E) − n(M∩E) = 1750 − 650 = 1100
+</div>
+
+      <div class="answer-box">
+        <div class="answer-label">Answers</div>
+        (i) At least one = <strong>1750</strong><br>
+        (ii) Neither = <strong>250</strong><br>
+        (iii) Only one = <strong>1100</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card anchor" id="e11q9">
+    <div class="q-header">
+      <div class="q-num sets">Q.9</div>
+      <div class="q-text">
+        In a hostel, 25 students take tea, 20 take coffee, 15 take milk, 10 take both tea &amp; coffee, 8 take both milk &amp; coffee. None take tea &amp; milk both; everyone takes at least one beverage. Find the number of students.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="given-box">
+        <b>Given:</b> n(T)=25, n(C)=20, n(M)=15<br>
+        n(T∩C)=10, n(M∩C)=8, n(T∩M)=0, everyone takes at least one.
+      </div>
+
+      <div class="step">Since n(T∩M) = 0, &nbsp; n(T∩C∩M) ≤ n(T∩M) = 0, &nbsp; so n(T∩C∩M) = 0</div>
+      <div class="math-block">
+n(T∪C∪M) = n(T) + n(C) + n(M)
+           − n(T∩C) − n(M∩C) − n(T∩M) + n(T∩C∩M)
+           = 25 + 20 + 15 − 10 − 8 − 0 + 0
+           = 42
+</div>
+
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        Total students in hostel = <strong>42</strong>
+      </div>
+    </div>
+  </div>
+</div><!-- /exercise 1.1 -->
+
+<!-- EXERCISE 1.2 -->
+<div class="exercise-block anchor" id="e12q4">
+  <div class="exercise-header sets">
+    Exercise 1.2
+    <span>Q. 4, 6, 9, 11</span>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num sets">Q.4</div>
+      <div class="q-text">
+        If P = {1, 2, 3} and Q = {6, 4}, find the sets P × Q and Q × P.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="math-block">
+P × Q = {(1,6), (1,4), (2,6), (2,4), (3,6), (3,4)}
+
+Q × P = {(6,1), (6,2), (6,3), (4,1), (4,2), (4,3)}
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Note</div>
+        n(P×Q) = n(Q×P) = 3×2 = 6, but P×Q ≠ Q×P (ordered pairs differ)
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card anchor" id="e12q6">
+    <div class="q-header">
+      <div class="q-num sets">Q.6</div>
+      <div class="q-text">
+        Express {(x, y) | x² + y² = 100, where x, y ∈ W} as a set of ordered pairs.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <p>Find whole-number pairs (x, y) with x² + y² = 100:</p>
+      <table>
+        <tr><th>x</th><th>y² = 100−x²</th><th>y</th><th>Valid?</th></tr>
+        <tr><td>0</td><td>100</td><td>10</td><td>✓</td></tr>
+        <tr><td>6</td><td>64</td><td>8</td><td>✓</td></tr>
+        <tr><td>8</td><td>36</td><td>6</td><td>✓</td></tr>
+        <tr><td>10</td><td>0</td><td>0</td><td>✓</td></tr>
+        <tr><td>1,2,3,4,5,7,9</td><td>—</td><td>not perfect squares</td><td>✗</td></tr>
+      </table>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        {(x,y) | x²+y²=100} = <strong>{(0,10), (6,8), (8,6), (10,0)}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card anchor" id="e12q9">
+    <div class="q-header">
+      <div class="q-num sets">Q.9</div>
+      <div class="q-text">
+        Write the relation in Roster form and find Domain and Range:<br>
+        (i) R₁ = {(a, a²) | a is a prime number less than 15}<br>
+        (ii) R₂ = {(a, 1/a) | 0 &lt; a ≤ 5, a ∈ ℕ}
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <p><strong>(i) R₁ — Primes less than 15: 2, 3, 5, 7, 11, 13</strong></p>
+      <div class="math-block">
+R₁ = {(2,4), (3,9), (5,25), (7,49), (11,121), (13,169)}
+
+Domain  = {2, 3, 5, 7, 11, 13}
+Range   = {4, 9, 25, 49, 121, 169}
+</div>
+
+      <p><strong>(ii) R₂ — a ∈ {1, 2, 3, 4, 5}</strong></p>
+      <div class="math-block">
+R₂ = {(1,1), (2,1/2), (3,1/3), (4,1/4), (5,1/5)}
+
+Domain  = {1, 2, 3, 4, 5}
+Range   = {1, 1/2, 1/3, 1/4, 1/5}
+</div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card anchor" id="e12q11">
+    <div class="q-header">
+      <div class="q-num sets">Q.11</div>
+      <div class="q-text">
+        Find the following relations as sets of ordered pairs:<br>
+        (i) {(x,y) | y = 3x, x∈{1,2,3}, y∈{3,6,9,12}}<br>
+        (ii) {(x,y) | y &gt; x+1, x∈{1,2}, y∈{2,4,6}}<br>
+        (iii) {(x,y) | x+y = 3, x,y∈{0,1,2,3}}
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <p><strong>(i) y = 3x:</strong></p>
+      <div class="math-block">
+x=1 → y=3 ✓,  x=2 → y=6 ✓,  x=3 → y=9 ✓
+Relation = {(1,3), (2,6), (3,9)}
+</div>
+
+      <p><strong>(ii) y &gt; x+1:</strong></p>
+      <div class="math-block">
+x=1: need y > 2,  so y=4 or y=6
+x=2: need y > 3,  so y=4 or y=6
+Relation = {(1,4), (1,6), (2,4), (2,6)}
+</div>
+
+      <p><strong>(iii) x+y = 3:</strong></p>
+      <div class="math-block">
+(0,3), (1,2), (2,1), (3,0)  — all valid in {0,1,2,3}
+Relation = {(0,3), (1,2), (2,1), (3,0)}
+</div>
+    </div>
+  </div>
+</div><!-- /exercise 1.2 -->
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  CHAPTER 3 — COMPLEX NUMBERS                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="chapter-header complex anchor" id="chapter3">
+  <div class="chapter-icon complex">ℂ</div>
+  <div>
+    <div class="chapter-title complex">Chapter 3 — Complex Numbers</div>
+  </div>
+</div>
+
+<!-- EXERCISE 3.1 -->
+<div class="exercise-block anchor" id="e31q2">
+  <div class="exercise-header complex">
+    Exercise 3.1
+    <span>Q.2(ii,iv,v) · Q.8(i) · Q.9(i)</span>
+  </div>
+
+  <!-- Q2(ii) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.2(ii)</div>
+      <div class="q-text">
+        Express in the form a+ib and state values of a and b:&nbsp;
+        <span class="math">i(4+3i) / (1−i)</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Simplify numerator: &nbsp; i(4+3i) = 4i + 3i² = 4i − 3 = <strong>−3+4i</strong></div>
+      <div class="step">Multiply numerator &amp; denominator by conjugate of (1−i), which is (1+i):</div>
+      <div class="math-block">
+  (−3+4i)(1+i)         −3 − 3i + 4i + 4i²         −3 + i − 4
+  ───────────────  =  ─────────────────────────  =  ──────────────
+    (1−i)(1+i)               1² + 1²                     2
+
+           −7 + i         −7      1
+       =  ────────  =    ────  +  ─── i
+               2           2      2
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        i(4+3i)/(1−i) = <strong>−7/2 + (1/2)i</strong> &nbsp;∴ a = −7/2, b = 1/2
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2(iv) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.2(iv)</div>
+      <div class="q-text">
+        Express in a+ib form: &nbsp;
+        <span class="math">(3+2i)/(2−5i) + (3−2i)/(2+5i)</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Common denominator: (2−5i)(2+5i) = 4+25 = <strong>29</strong></div>
+      <div class="math-block">
+Numerator = (3+2i)(2+5i) + (3−2i)(2−5i)
+
+(3+2i)(2+5i) = 6 + 15i + 4i + 10i² = 6 + 19i − 10 = −4 + 19i
+(3−2i)(2−5i) = 6 − 15i − 4i + 10i² = 6 − 19i − 10 = −4 − 19i
+
+Sum = −4+19i + (−4−19i) = −8
+</div>
+      <div class="math-block">
+Result = −8/29 + 0·i
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <strong>−8/29 + 0i</strong> &nbsp;∴ a = −8/29, b = 0
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2(v) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.2(v)</div>
+      <div class="q-text">
+        Express in a+ib form: &nbsp;
+        <span class="math">(2 − √−3) / (4 − √−3)</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Write √−3 = i√3:</div>
+      <div class="math-block">
+Expression = (2 − i√3) / (4 − i√3)
+
+Multiply by conjugate (4 + i√3):
+
+Numerator:   (2 − i√3)(4 + i√3)
+           = 8 + 2i√3 − 4i√3 − i²·3
+           = 8 − 2i√3 + 3
+           = 11 − 2i√3
+
+Denominator: (4 − i√3)(4 + i√3) = 16 + 3 = 19
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <strong>11/19 − (2√3/19)i</strong> &nbsp;∴ a = 11/19, b = −2√3/19
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8(i) -->
+  <div class="q-card anchor" id="e31q8">
+    <div class="q-header">
+      <div class="q-num complex">Q.8(i)</div>
+      <div class="q-text">
+        Find x and y (x, y ∈ ℝ) which satisfy:<br>
+        <span class="math">(x+2y) + (2x−3y)i + 4i = 5</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Group real and imaginary parts:</div>
+      <div class="math-block">
+(x + 2y) + (2x − 3y + 4)i = 5 + 0i
+</div>
+      <div class="step">Equate real parts: &nbsp; x + 2y = 5 &nbsp;&nbsp; … (1)</div>
+      <div class="step">Equate imaginary parts: &nbsp; 2x − 3y + 4 = 0 &nbsp; → &nbsp; 2x − 3y = −4 &nbsp;&nbsp; … (2)</div>
+      <div class="math-block">
+From (1): x = 5 − 2y
+Substitute into (2):  2(5−2y) − 3y = −4
+                      10 − 4y − 3y = −4
+                           −7y = −14
+                             y = 2
+
+∴ x = 5 − 2(2) = 1
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <strong>x = 1, &nbsp; y = 2</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9(i) -->
+  <div class="q-card anchor" id="e31q9">
+    <div class="q-header">
+      <div class="q-num complex">Q.9(i)</div>
+      <div class="q-text">
+        Find the value of <span class="math">x³ − x² + x + 46</span>, if <span class="math">x = 2 + 3i</span>.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Since x = 2+3i, &nbsp; x−2 = 3i &nbsp; → &nbsp; (x−2)² = 9i² = −9</div>
+      <div class="math-block">
+x² − 4x + 4 = −9
+x² − 4x + 13 = 0   ← key relation
+∴ x² = 4x − 13
+</div>
+      <div class="step">Find x³:</div>
+      <div class="math-block">
+x³ = x · x² = x(4x − 13) = 4x² − 13x
+           = 4(4x − 13) − 13x
+           = 16x − 52 − 13x
+           = 3x − 52
+</div>
+      <div class="step">Substitute into expression:</div>
+      <div class="math-block">
+x³ − x² + x + 46
+= (3x − 52) − (4x − 13) + x + 46
+= 3x − 52 − 4x + 13 + x + 46
+= (3x − 4x + x) + (−52 + 13 + 46)
+= 0 + 7
+= 7
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        x³ − x² + x + 46 = <strong>7</strong>
+      </div>
+    </div>
+  </div>
+</div><!-- /exercise 3.1 -->
+
+<!-- EXERCISE 3.2 -->
+<div class="exercise-block anchor" id="e32q1">
+  <div class="exercise-header complex">
+    Exercise 3.2
+    <span>Q.1(ii,iv) · Q.3(i) · Q.4(i)</span>
+  </div>
+
+  <!-- Q1(ii) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.1(ii)</div>
+      <div class="q-text">Find the square root of <span class="math">7 + 24i</span></div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Let √(7+24i) = a+bi where a, b ∈ ℝ</div>
+      <div class="math-block">
+Squaring: (a+bi)² = 7 + 24i
+a² − b² = 7   … (1)
+2ab = 24  →  ab = 12  … (2)
+</div>
+      <div class="step">From (2): b = 12/a. Substitute into (1):</div>
+      <div class="math-block">
+a² − (12/a)² = 7
+a⁴ − 7a² − 144 = 0
+(a² − 16)(a² + 9) = 0
+∴ a² = 16  (since a ∈ ℝ, a² ≠ −9)
+a = ±4
+</div>
+      <div class="math-block">
+If a = 4:  b = 12/4 = 3   →  √(7+24i) = 4 + 3i
+If a = −4: b = 12/−4 = −3 →  √(7+24i) = −4 − 3i
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        √(7+24i) = <strong>± (4 + 3i)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q1(iv) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.1(iv)</div>
+      <div class="q-text">Find the square root of <span class="math">3 + 2√10 · i</span></div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="step">Let √(3+2√10·i) = a+bi</div>
+      <div class="math-block">
+a² − b² = 3      … (1)
+2ab = 2√10  →  ab = √10   … (2)
+</div>
+      <div class="math-block">
+b = √10/a → substitute into (1):
+a² − 10/a² = 3
+a⁴ − 3a² − 10 = 0
+(a² − 5)(a² + 2) = 0
+∴ a² = 5  →  a = ±√5
+b = √10/√5 = √2
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        √(3+2√10·i) = <strong>± (√5 + √2·i)</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3(i) -->
+  <div class="q-card anchor" id="e32q3">
+    <div class="q-header">
+      <div class="q-num complex">Q.3(i)</div>
+      <div class="q-text">Solve: <span class="math">x² + 3ix + 10 = 0</span></div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="given-box"><b>Given:</b> a=1, b=3i, c=10</div>
+      <div class="math-block">
+Discriminant: b² − 4ac = (3i)² − 4(1)(10)
+                        = 9i² − 40
+                        = −9 − 40
+                        = −49
+
+√(−49) = 7i
+</div>
+      <div class="math-block">
+        x = (−b ± √D) / 2a = (−3i ± 7i) / 2
+
+x₁ = (−3i + 7i)/2 = 4i/2 = 2i
+x₂ = (−3i − 7i)/2 = −10i/2 = −5i
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        Solution Set = <strong>{2i, −5i}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4(i) -->
+  <div class="q-card anchor" id="e32q4">
+    <div class="q-header">
+      <div class="q-num complex">Q.4(i)</div>
+      <div class="q-text">Solve: <span class="math">x² − (2+i)x − (1−7i) = 0</span></div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Solution</div>
+      <div class="given-box"><b>Given:</b> a=1, b=−(2+i), c=−(1−7i)</div>
+      <div class="math-block">
+Discriminant: b² − 4ac = (2+i)² − 4(1)(−(1−7i))
+           = (4 + 4i + i²) + 4(1−7i)
+           = (4 + 4i − 1) + 4 − 28i
+           = (3 + 4i) + (4 − 28i)
+           = 7 − 24i
+</div>
+      <div class="step">From Q.1(ii): √(7+24i) = ±(4+3i), &nbsp; so √(7−24i) = ±(4−3i)</div>
+      <div class="math-block">
+x = [ (2+i) ± (4−3i) ] / 2
+
+x₁ = (2+i + 4−3i)/2 = (6−2i)/2 = 3−i
+x₂ = (2+i − 4+3i)/2 = (−2+4i)/2 = −1+2i
+</div>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        Solution Set = <strong>{3−i, &nbsp;−1+2i}</strong>
+      </div>
+    </div>
+  </div>
+</div><!-- /exercise 3.2 -->
+
+<!-- EXERCISE 3.3 -->
+<div class="exercise-block anchor" id="e33q1">
+  <div class="exercise-header complex">
+    Exercise 3.3
+    <span>Q.1(ii) · Q.3 · Q.4</span>
+  </div>
+
+  <!-- Q1(ii) -->
+  <div class="q-card">
+    <div class="q-header">
+      <div class="q-num complex">Q.1(ii)</div>
+      <div class="q-text">
+        If <strong>w</strong> is a complex cube root of unity, show that:<br>
+        <span class="math">(2+w+w²)³ − (1−3w+w²)³ = 65</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Proof</div>
+      <div class="given-box">
+        <b>Key properties of cube roots of unity:</b><br>
+        w³ = 1 &nbsp;&nbsp; and &nbsp;&nbsp; 1 + w + w² = 0 &nbsp; ∴ w + w² = −1
+      </div>
+
+      <p><strong>Simplify LHS first expression:</strong></p>
+      <div class="math-block">
+2 + w + w² = 2 + (w + w²) = 2 + (−1) = 1
+∴ (2+w+w²)³ = 1³ = 1
+</div>
+
+      <p><strong>Simplify second expression:</strong></p>
+      <div class="math-block">
+1 − 3w + w² = (1 + w²) − 3w
+Since 1 + w² = −w:
+            = −w − 3w = −4w
+∴ (1−3w+w²)³ = (−4w)³ = −64w³ = −64 × 1 = −64
+</div>
+
+      <div class="math-block">
+LHS = 1 − (−64) = 1 + 64 = 65 = RHS   ✓
+</div>
+      <div class="verify">✓ Proved: LHS = RHS = 65</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card anchor" id="e33q3">
+    <div class="q-header">
+      <div class="q-num complex">Q.3</div>
+      <div class="q-text">
+        If <strong>α</strong> and <strong>β</strong> are the complex cube roots of unity, show that:<br>
+        <span class="math">α² + β² + αβ = 0</span>
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Proof</div>
+      <div class="given-box">
+        The complex cube roots of unity are <b>w</b> and <b>w²</b>.<br>
+        Let α = w and β = w².
+      </div>
+      <div class="math-block">
+α² + β² + αβ = w² + (w²)² + w · w²
+              = w² + w⁴ + w³
+
+Since w³ = 1:  w⁴ = w³ · w = 1 · w = w
+              = w² + w + 1
+              = 0             (property of cube roots of unity)
+</div>
+      <div class="verify">✓ Proved: α² + β² + αβ = 0</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card anchor" id="e33q4">
+    <div class="q-header">
+      <div class="q-num complex">Q.4</div>
+      <div class="q-text">
+        If <span class="math">x = a+b</span>, <span class="math">y = αa+βb</span>, <span class="math">z = aβ+bα</span>, where <strong>α</strong> and <strong>β</strong> are complex cube roots of unity, show that <span class="math">xyz = a³ + b³</span>.
+      </div>
+    </div>
+    <div class="solution">
+      <div class="sol-label">Proof</div>
+      <div class="given-box">
+        Let α = w and β = w², where w³ = 1 and 1+w+w² = 0.
+      </div>
+      <div class="math-block">
+x = a + b
+y = wa + w²b
+z = w²a + wb
+</div>
+      <div class="step">First, compute yz (product of y and z):</div>
+      <div class="math-block">
+y · z = (wa + w²b)(w²a + wb)
+      = w³a² + w²ab + w⁴ab + w³b²
+      = a²  + w²ab + w·ab + b²        [since w³=1, w⁴=w]
+      = a² + ab(w + w²) + b²
+      = a² + ab(−1) + b²              [since w+w²=−1]
+      = a² − ab + b²
+</div>
+      <div class="step">Now multiply by x:</div>
+      <div class="math-block">
+xyz = (a+b)(a² − ab + b²)
+    = a³ − a²b + ab² + a²b − ab² + b³
+    = a³ + b³
+</div>
+      <div class="verify">✓ Proved: xyz = a³ + b³</div>
+    </div>
+  </div>
+
+</div><!-- /exercise 3.3 -->
+
+</main>
+
+<footer>
+  Maharashtra State Board · Mathematics &amp; Statistics (Commerce) Part I · Standard XI<br>
+  Chapter 1: Sets &amp; Relations | Chapter 3: Complex Numbers
+</footer>
+
+</body>
+</html>
